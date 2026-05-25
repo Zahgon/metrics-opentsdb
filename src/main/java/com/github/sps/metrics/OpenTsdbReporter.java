@@ -19,7 +19,6 @@ import com.codahale.metrics.*;
 import com.codahale.metrics.Timer;
 import com.github.sps.metrics.opentsdb.OpenTsdb;
 import com.github.sps.metrics.opentsdb.OpenTsdbMetric;
-
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
@@ -33,13 +32,19 @@ import java.util.concurrent.TimeUnit;
 public class OpenTsdbReporter extends ScheduledReporter {
 
     private final OpenTsdb opentsdb;
+
     private final Clock clock;
+
     private final String prefix;
+
     private final Map<String, String> tags;
+
     private final Timer timeToBuildReport;
+
     private final Timer timeToSendReport;
 
     private boolean decorateCounters = true;
+
     private boolean decorateGauges = true;
 
     /**
@@ -49,7 +54,7 @@ public class OpenTsdbReporter extends ScheduledReporter {
      * @return a {@link Builder} instance for a {@link OpenTsdbReporter}
      */
     public static Builder forRegistry(MetricRegistry registry) {
-        return new Builder(registry);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,15 +63,25 @@ public class OpenTsdbReporter extends ScheduledReporter {
      * not filtering metrics.
      */
     public static class Builder {
+
         private final MetricRegistry registry;
+
         private Clock clock;
+
         private String prefix;
+
         private TimeUnit rateUnit;
+
         private TimeUnit durationUnit;
+
         private MetricFilter filter;
+
         private Map<String, String> tags;
+
         private int batchSize;
+
         private boolean decorateCounters;
+
         private boolean decorateGauges;
 
         private Builder(MetricRegistry registry) {
@@ -88,8 +103,7 @@ public class OpenTsdbReporter extends ScheduledReporter {
          * @return {@code this}
          */
         public Builder withClock(Clock clock) {
-            this.clock = clock;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -99,8 +113,7 @@ public class OpenTsdbReporter extends ScheduledReporter {
          * @return {@code this}
          */
         public Builder prefixedWith(String prefix) {
-            this.prefix = prefix;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -110,8 +123,7 @@ public class OpenTsdbReporter extends ScheduledReporter {
          * @return {@code this}
          */
         public Builder convertRatesTo(TimeUnit rateUnit) {
-            this.rateUnit = rateUnit;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -121,8 +133,7 @@ public class OpenTsdbReporter extends ScheduledReporter {
          * @return {@code this}
          */
         public Builder convertDurationsTo(TimeUnit durationUnit) {
-            this.durationUnit = durationUnit;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -132,8 +143,7 @@ public class OpenTsdbReporter extends ScheduledReporter {
          * @return {@code this}
          */
         public Builder filter(MetricFilter filter) {
-            this.filter = filter;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -143,8 +153,7 @@ public class OpenTsdbReporter extends ScheduledReporter {
          * @return {@code this}
          */
         public Builder withTags(Map<String, String> tags) {
-            this.tags = tags;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -155,9 +164,7 @@ public class OpenTsdbReporter extends ScheduledReporter {
          * @return {@code this}
          */
         public Builder withCounterGaugeDecorations(boolean withCounterGaugeDecorations) {
-            this.decorateCounters = withCounterGaugeDecorations;
-            this.decorateGauges = withCounterGaugeDecorations;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -167,8 +174,7 @@ public class OpenTsdbReporter extends ScheduledReporter {
          * @return {@code this}
          */
         public Builder withBatchSize(int batchSize) {
-            this.batchSize = batchSize;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -179,21 +185,18 @@ public class OpenTsdbReporter extends ScheduledReporter {
          * @return a {@link OpenTsdbReporter}
          */
         public OpenTsdbReporter build(OpenTsdb opentsdb) {
-            opentsdb.setBatchSizeLimit(batchSize);
-            return new OpenTsdbReporter(registry,
-                    opentsdb,
-                    clock,
-                    prefix,
-                    rateUnit,
-                    durationUnit,
-                    filter, tags, decorateCounters, decorateGauges);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private static class MetricsCollector {
+
         private final String prefix;
+
         private final Map<String, String> tags;
+
         private final long timestamp;
+
         private final Set<OpenTsdbMetric> metrics = new HashSet<OpenTsdbMetric>();
 
         private MetricsCollector(String prefix, Map<String, String> tags, long timestamp) {
@@ -203,19 +206,15 @@ public class OpenTsdbReporter extends ScheduledReporter {
         }
 
         public static MetricsCollector createNew(String prefix, Map<String, String> tags, long timestamp) {
-            return new MetricsCollector(prefix, tags, timestamp);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public MetricsCollector addMetric(String metricName, Object value) {
-            this.metrics.add(OpenTsdbMetric.named(MetricRegistry.name(prefix, metricName))
-                    .withTimestamp(timestamp)
-                    .withValue(value)
-                    .withTags(tags).build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Set<OpenTsdbMetric> build() {
-            return metrics;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -233,157 +232,35 @@ public class OpenTsdbReporter extends ScheduledReporter {
 
     @Override
     public void report(SortedMap<String, Gauge> gauges, SortedMap<String, Counter> counters, SortedMap<String, Histogram> histograms, SortedMap<String, Meter> meters, SortedMap<String, Timer> timers) {
-    	final Timer.Context context = timeToBuildReport.time();
-        final long timestamp = clock.getTime() / 1000;
-
-        final Set<OpenTsdbMetric> metrics = new HashSet<OpenTsdbMetric>();
-        
-        for (Map.Entry<String, Gauge> g : gauges.entrySet()) {
-            if(g.getValue().getValue() instanceof Collection && ((Collection)g.getValue().getValue()).isEmpty()) {
-                continue;
-            }
-            
-            Map<String, String> tagsToUse = new HashMap<String, String>(tags);
-            String key = g.getKey();
-        	if(g.getValue() instanceof TaggedMetric ) {
-        		key = TaggedMetricRegistry.getBaseName(key);
-        		Map<String, String> objectTags = ((TaggedMetric) g.getValue()).getTags();
-        		if(objectTags != null) {
-        			tagsToUse.putAll(objectTags);
-        		}
-        	}
-            metrics.add(buildGauge(key, g.getValue(), timestamp, tagsToUse));
-        }
-
-        for (Map.Entry<String, Counter> entry : counters.entrySet()) {
-        	Map<String, String> tagsToUse = new HashMap<String, String>(tags);
-        	String key = entry.getKey();
-        	if(entry.getValue() instanceof TaggedCounter) {
-        		key = TaggedMetricRegistry.getBaseName(key);
-        		Map<String, String> objectTags = ((TaggedCounter) entry.getValue()).getTags();
-        		if(objectTags != null) {
-        			tagsToUse.putAll(objectTags);
-        		}
-        	}
-            metrics.add(buildCounter(key, entry.getValue(), timestamp, tagsToUse));
-        }
-
-        for (Map.Entry<String, Histogram> entry : histograms.entrySet()) {
-        	Map<String, String> tagsToUse = new HashMap<String, String>(tags);
-        	String key = entry.getKey();
-        	if(entry.getValue() instanceof TaggedHistogram) {
-        		key = TaggedMetricRegistry.getBaseName(key);
-        		Map<String, String> objectTags = ((TaggedHistogram) entry.getValue()).getTags();
-        		if(objectTags != null) {
-        			tagsToUse.putAll(objectTags);
-        		}
-        	}
-            metrics.addAll(buildHistograms(key, entry.getValue(), timestamp, tagsToUse));
-        }
-
-        for (Map.Entry<String, Meter> entry : meters.entrySet()) {
-        	Map<String, String> tagsToUse = new HashMap<String, String>(tags);
-        	String key = entry.getKey();
-        	if(entry.getValue() instanceof TaggedMeter) {
-        		key = TaggedMetricRegistry.getBaseName(key);
-        		Map<String, String> objectTags = ((TaggedMeter) entry.getValue()).getTags();
-        		if(objectTags != null) {
-        			tagsToUse.putAll(objectTags);
-        		}
-        	}
-            metrics.addAll(buildMeters(key, entry.getValue(), timestamp, tagsToUse));
-        }
-
-        for (Map.Entry<String, Timer> entry : timers.entrySet()) {
-        	Map<String, String> tagsToUse = new HashMap<String, String>(tags);
-        	String key = entry.getKey();
-        	if(entry.getValue() instanceof TaggedTimer) {
-        		key = TaggedMetricRegistry.getBaseName(key);
-        		Map<String, String> objectTags = ((TaggedTimer) entry.getValue()).getTags();
-        		if(objectTags != null) {
-        			tagsToUse.putAll(objectTags);
-        		}
-        	}
-            metrics.addAll(buildTimers(key, entry.getValue(), timestamp, tagsToUse));
-        }
-        context.stop();
-        
-        final Timer.Context context2 = timeToSendReport.time();
-        opentsdb.send(metrics);
-        context2.stop();
-        
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Set<OpenTsdbMetric> buildTimers(String name, Timer timer, long timestamp, Map<String, String> tags) {
         final MetricsCollector collector = MetricsCollector.createNew(prefix(name), tags, timestamp);
         final Snapshot snapshot = timer.getSnapshot();
-
-        return collector.addMetric("count", timer.getCount())
-                //convert rate
-                .addMetric("m15", convertRate(timer.getFifteenMinuteRate()))
-                .addMetric("m5", convertRate(timer.getFiveMinuteRate()))
-                .addMetric("m1", convertRate(timer.getOneMinuteRate()))
-                .addMetric("mean_rate", convertRate(timer.getMeanRate()))
-                // convert duration
-                .addMetric("max", convertDuration(snapshot.getMax()))
-                .addMetric("min", convertDuration(snapshot.getMin()))
-                .addMetric("mean", convertDuration(snapshot.getMean()))
-                .addMetric("stddev", convertDuration(snapshot.getStdDev()))
-                .addMetric("median", convertDuration(snapshot.getMedian()))
-                .addMetric("p75", convertDuration(snapshot.get75thPercentile()))
-                .addMetric("p95", convertDuration(snapshot.get95thPercentile()))
-                .addMetric("p98", convertDuration(snapshot.get98thPercentile()))
-                .addMetric("p99", convertDuration(snapshot.get99thPercentile()))
-                .addMetric("p999", convertDuration(snapshot.get999thPercentile()))
-                .build();
+        return collector.addMetric("count", timer.getCount()).//convert rate
+        addMetric("m15", convertRate(timer.getFifteenMinuteRate())).addMetric("m5", convertRate(timer.getFiveMinuteRate())).addMetric("m1", convertRate(timer.getOneMinuteRate())).addMetric("mean_rate", convertRate(timer.getMeanRate())).// convert duration
+        addMetric("max", convertDuration(snapshot.getMax())).addMetric("min", convertDuration(snapshot.getMin())).addMetric("mean", convertDuration(snapshot.getMean())).addMetric("stddev", convertDuration(snapshot.getStdDev())).addMetric("median", convertDuration(snapshot.getMedian())).addMetric("p75", convertDuration(snapshot.get75thPercentile())).addMetric("p95", convertDuration(snapshot.get95thPercentile())).addMetric("p98", convertDuration(snapshot.get98thPercentile())).addMetric("p99", convertDuration(snapshot.get99thPercentile())).addMetric("p999", convertDuration(snapshot.get999thPercentile())).build();
     }
 
     private Set<OpenTsdbMetric> buildHistograms(String name, Histogram histogram, long timestamp, Map<String, String> tags) {
-
         final MetricsCollector collector = MetricsCollector.createNew(prefix(name), tags, timestamp);
         final Snapshot snapshot = histogram.getSnapshot();
-
-        return collector.addMetric("count", histogram.getCount())
-                .addMetric("max", snapshot.getMax())
-                .addMetric("min", snapshot.getMin())
-                .addMetric("mean", snapshot.getMean())
-                .addMetric("stddev", snapshot.getStdDev())
-                .addMetric("median", snapshot.getMedian())
-                .addMetric("p75", snapshot.get75thPercentile())
-                .addMetric("p95", snapshot.get95thPercentile())
-                .addMetric("p98", snapshot.get98thPercentile())
-                .addMetric("p99", snapshot.get99thPercentile())
-                .addMetric("p999", snapshot.get999thPercentile())
-                .build();
+        return collector.addMetric("count", histogram.getCount()).addMetric("max", snapshot.getMax()).addMetric("min", snapshot.getMin()).addMetric("mean", snapshot.getMean()).addMetric("stddev", snapshot.getStdDev()).addMetric("median", snapshot.getMedian()).addMetric("p75", snapshot.get75thPercentile()).addMetric("p95", snapshot.get95thPercentile()).addMetric("p98", snapshot.get98thPercentile()).addMetric("p99", snapshot.get99thPercentile()).addMetric("p999", snapshot.get999thPercentile()).build();
     }
 
     private Set<OpenTsdbMetric> buildMeters(String name, Meter meter, long timestamp, Map<String, String> tags) {
-
         final MetricsCollector collector = MetricsCollector.createNew(prefix(name), tags, timestamp);
-
-        return collector.addMetric("count", meter.getCount())
-                // convert rate
-                .addMetric("mean_rate", convertRate(meter.getMeanRate()))
-                .addMetric("m1", convertRate(meter.getOneMinuteRate()))
-                .addMetric("m5", convertRate(meter.getFiveMinuteRate()))
-                .addMetric("m15", convertRate(meter.getFifteenMinuteRate()))
-                .build();
+        return collector.addMetric("count", meter.getCount()).// convert rate
+        addMetric("mean_rate", convertRate(meter.getMeanRate())).addMetric("m1", convertRate(meter.getOneMinuteRate())).addMetric("m5", convertRate(meter.getFiveMinuteRate())).addMetric("m15", convertRate(meter.getFifteenMinuteRate())).build();
     }
 
     private OpenTsdbMetric buildCounter(String name, Counter counter, long timestamp, Map<String, String> tags) {
-        return OpenTsdbMetric.named(decorateCounters ? prefix(name, "count") : prefix(name))
-                .withTimestamp(timestamp)
-                .withValue(counter.getCount())
-                .withTags(tags)
-                .build();
+        return OpenTsdbMetric.named(decorateCounters ? prefix(name, "count") : prefix(name)).withTimestamp(timestamp).withValue(counter.getCount()).withTags(tags).build();
     }
 
     private OpenTsdbMetric buildGauge(String name, Gauge gauge, long timestamp, Map<String, String> tags) {
-        return OpenTsdbMetric.named(decorateGauges ? prefix(name, "value") : prefix(name))
-                .withValue(gauge.getValue())
-                .withTimestamp(timestamp)
-                .withTags(tags)
-                .build();
+        return OpenTsdbMetric.named(decorateGauges ? prefix(name, "value") : prefix(name)).withValue(gauge.getValue()).withTimestamp(timestamp).withTags(tags).build();
     }
 
     private String prefix(String... components) {
@@ -392,5 +269,4 @@ public class OpenTsdbReporter extends ScheduledReporter {
         else
             return OpenTsdbMetric.fixEncodedTagsInNameAfterPrefix(MetricRegistry.name(prefix, components));
     }
-
 }

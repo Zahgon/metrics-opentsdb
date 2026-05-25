@@ -27,13 +27,8 @@ import java.util.NoSuchElementException;
  *
  * @author Sean Scanlon sean.scanlon@gmail.com
  * @author Adam Lugowski adam.lugowski@turn.com
- *
  */
 public class OpenTsdbMetric {
-	
-	
-	
-	
 
     private OpenTsdbMetric() {
     }
@@ -46,24 +41,7 @@ public class OpenTsdbMetric {
      * @throws IllegalArgumentException if the tag string is corrupted.
      */
     public static Map<String, String> parseTags(final String tagString) throws IllegalArgumentException {
-        // delimit by whitespace or '='
-        Scanner scanner = new Scanner(tagString).useDelimiter("\\s+|=");
-
-        Map<String, String> tagMap = new HashMap<String, String>();
-        try {
-            while (scanner.hasNext()) {
-                String tagName = scanner.next();
-                String tagValue = scanner.next();
-                tagMap.put(tagName, tagValue);
-            }
-        } catch (NoSuchElementException e) {
-            // The tag string is corrupted.
-            throw new IllegalArgumentException("Invalid tag string '" + tagString + "'");
-        } finally {
-            scanner.close();
-        }
-
-        return tagMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,18 +51,7 @@ public class OpenTsdbMetric {
      * @return a space-delimited string of key-value pairs. For example, {@code "key1=value1 key_n=value_n"}
      */
     public static String formatTags(final Map<String, String> tagMap) {
-        StringBuilder stringBuilder = new StringBuilder();
-        String delimeter = "";
-
-        for (Map.Entry<String, String> tag : tagMap.entrySet()) {
-            stringBuilder.append(delimeter)
-                    .append(sanitize(tag.getKey()))
-                    .append("=")
-                    .append(sanitize(tag.getValue()));
-            delimeter = " ";
-        }
-
-        return stringBuilder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,7 +68,7 @@ public class OpenTsdbMetric {
      * @throws IllegalArgumentException if the tag string is invalid
      */
     public static String encodeTagsInName(final String name, final String tags) throws IllegalArgumentException {
-        return encodeTagsInName(name, parseTags(tags));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,7 +84,7 @@ public class OpenTsdbMetric {
      * @return A metric name encoded with tags.
      */
     public static String encodeTagsInName(final String name, final Map<String, String> tags) {
-        return String.format("TAG(%s)%s", formatTags(tags), sanitize(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,10 +94,7 @@ public class OpenTsdbMetric {
      * @return {@code true} if {@code name} has tags encoded, {@code false} otherwise.
      */
     public static boolean hasEncodedTagInName(final String name) {
-        if (name == null)
-            return false;
-
-        return name.startsWith("TAG(");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,25 +104,7 @@ public class OpenTsdbMetric {
      * @return a fixed metric name
      */
     public static String fixEncodedTagsInNameAfterPrefix(final String name) {
-        if (name == null)
-            return name;
-
-        int tagStart = name.indexOf("TAG(");
-
-        if (tagStart == -1)
-            return name; // no tags in this name
-
-        if (tagStart == 0)
-            return name; // tag string is already correct
-
-        // extract the "TAG(...)" string from the middle of the name and put it at the front.
-        int tagEnd = name.lastIndexOf(')');
-        if (tagEnd == -1) {
-            throw new IllegalArgumentException("Tag definition missing closing parenthesis for metric '" + name + "'");
-        }
-
-        String tagString = name.substring(tagStart, tagEnd+1);
-        return tagString + name.substring(0, tagStart) + name.substring(tagEnd+1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,24 +115,7 @@ public class OpenTsdbMetric {
      * @return a {@link Builder}
      */
     public static Builder named(String name) {
-		/*
-		A name can contain either a pure metric name, or a string returned by encodeTagsInName().
-		If it's the latter, it looks like "TAG(tag1=value1 tag2=value2)metricname".
-		 */
-		if (!hasEncodedTagInName(name)) {
-            return new Builder(name);
-        }
-
-        // parse out the tags
-        int tagEnd = name.lastIndexOf(')');
-        if (tagEnd == -1) {
-            throw new IllegalArgumentException("Tag definition missing closing parenthesis for metric '" + name + "'");
-        }
-
-        String tagString = name.substring(4, tagEnd);
-        name = name.substring(tagEnd+1);
-
-        return new Builder(name).withTags(parseTags(tagString));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String metric;
@@ -199,26 +128,12 @@ public class OpenTsdbMetric {
 
     @Override
     public boolean equals(Object o) {
-
-        if (o == this) {
-            return true;
-        }
-
-        if (!(o instanceof OpenTsdbMetric)) {
-            return false;
-        }
-
-        final OpenTsdbMetric rhs = (OpenTsdbMetric) o;
-
-        return equals(metric, rhs.metric)
-                && equals(timestamp, rhs.timestamp)
-                && equals(value, rhs.value)
-                && equals(tags, rhs.tags);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Arrays.hashCode(new Object[]{metric, timestamp, value, tags});
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
@@ -231,27 +146,21 @@ public class OpenTsdbMetric {
         }
 
         public OpenTsdbMetric build() {
-            return metric;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withValue(Object value) {
-            metric.value = value;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withTimestamp(Long timestamp) {
-            metric.timestamp = timestamp;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withTags(Map<String, String> tags) {
-            if (tags != null) {
-                metric.tags.putAll(tags);
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 
     /**
      * Returns a JSON string version of this metric compatible with the HTTP API reporter.
@@ -272,11 +181,7 @@ public class OpenTsdbMetric {
      */
     @Override
     public String toString() {
-        return this.getClass().getSimpleName()
-                + "->metric: " + metric
-                + ",value: " + value
-                + ",timestamp: " + timestamp
-                + ",tags: " + tags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -287,9 +192,9 @@ public class OpenTsdbMetric {
      * @param name a metric name, tag key, or tag value
      * @return {@code name} where unsupported characters are replaced with {@code "-"}.
      */
-	public static String sanitize(String name) {
-		return name.replaceAll("[^a-zA-Z0-9\\-\\_\\.\\/]", "-");
-	}
+    public static String sanitize(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * Returns a put string version of this metric compatible with the telnet-style reporter.
@@ -306,26 +211,24 @@ public class OpenTsdbMetric {
      *
      * @return a string version of this metric compatible with the telnet reporter.
      */
-	public String toTelnetPutString() {
-		String tagString = formatTags(tags);
-
-		return String.format("put %s %d %s %s%n", metric, timestamp, value, tagString);
-	}
+    public String toTelnetPutString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     public String getMetric() {
-        return metric;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getTimestamp() {
-        return timestamp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, String> getTags() {
-        return tags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean equals(Object a, Object b) {

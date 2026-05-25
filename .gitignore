@@ -8,3 +8,7 @@ logs/
 *.dat
 target/
 .idea/
+
+.aider*
+.commit0_scripts/
+.github/workflows/

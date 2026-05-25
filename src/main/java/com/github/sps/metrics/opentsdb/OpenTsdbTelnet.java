@@ -17,7 +17,6 @@ package com.github.sps.metrics.opentsdb;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
@@ -37,125 +36,106 @@ import java.util.Set;
  * @author Adam Lugowski adam.lugowski@turn.com
  */
 public class OpenTsdbTelnet extends OpenTsdb {
-	private static final Logger logger = LoggerFactory.getLogger(OpenTsdbTelnet.class);
 
-	protected interface WriterFactory {
-		Writer getWriter() throws java.io.IOException;
-	}
+    private static final Logger logger = LoggerFactory.getLogger(OpenTsdbTelnet.class);
 
-	protected static class SingleWriterFactory implements WriterFactory {
-		private Writer writer;
+    protected interface WriterFactory {
 
-		public SingleWriterFactory(Writer writer) {
-			this.writer = writer;
-		}
+        Writer getWriter() throws java.io.IOException;
+    }
 
-		@Override
-		public Writer getWriter() {
-			return writer;
-		}
-	}
+    protected static class SingleWriterFactory implements WriterFactory {
 
-	protected static class SocketWriterFactory implements WriterFactory {
-		private String host = null;
-		private int port = -1;
+        private Writer writer;
 
-		public SocketWriterFactory(String host, int port) {
-			this.host = host;
-			this.port = port;
-		}
+        public SingleWriterFactory(Writer writer) {
+            this.writer = writer;
+        }
 
-		@Override
-		public Writer getWriter() throws java.io.IOException {
-			Socket socket = new Socket(host, port, null, 0);
-			Writer socketWriter = new OutputStreamWriter(socket.getOutputStream(), Charset.forName("US-ASCII"));
-			return new BufferedWriter(socketWriter);
-		}
-	}
+        @Override
+        public Writer getWriter() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-	/**
-	 * Initiate a client {@link Builder} with the provided opentsdb server {@code host:port}.
-	 *
-	 * @param host is the hostname of the opentsdb server
-	 * @param port is the port
-	 * @return a {@link Builder}
-	 */
-	public static Builder forService(String host, int port) {
-		return new Builder(new SocketWriterFactory(host, port));
-	}
+    protected static class SocketWriterFactory implements WriterFactory {
 
-	/**
-	 * Initiate a client {@link Builder} with a particular {@link Writer}.
-	 *
-	 * @param writer {@link Writer} to write metrics to. Will be closed when done.
-	 * @return a {@link Builder}
-	 */
-	public static Builder forWriter(Writer writer) {
-		return new Builder(new SingleWriterFactory(writer));
-	}
+        private String host = null;
 
-	private WriterFactory writerFactory;
+        private int port = -1;
 
-	public static class Builder {
-		private WriterFactory writerFactory;
+        public SocketWriterFactory(String host, int port) {
+            this.host = host;
+            this.port = port;
+        }
 
-		private Builder(WriterFactory writerFactory) {
-			this.writerFactory = writerFactory;
-		}
+        @Override
+        public Writer getWriter() throws java.io.IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-		public OpenTsdbTelnet create() {
-			return new OpenTsdbTelnet(writerFactory);
-		}
-	}
+    /**
+     * Initiate a client {@link Builder} with the provided opentsdb server {@code host:port}.
+     *
+     * @param host is the hostname of the opentsdb server
+     * @param port is the port
+     * @return a {@link Builder}
+     */
+    public static Builder forService(String host, int port) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private OpenTsdbTelnet(WriterFactory writerFactory) {
-		this.writerFactory = writerFactory;
-	}
+    /**
+     * Initiate a client {@link Builder} with a particular {@link Writer}.
+     *
+     * @param writer {@link Writer} to write metrics to. Will be closed when done.
+     * @return a {@link Builder}
+     */
+    public static Builder forWriter(Writer writer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Send a metric to opentsdb
-	 *
-	 * @param metric
-	 */
-	@Override
-	public void send(OpenTsdbMetric metric) {
-		send(Collections.singleton(metric));
-	}
+    private WriterFactory writerFactory;
 
-	/**
-	 * send a set of metrics to opentsdb
-	 *
-	 * @param metrics
-	 */
-	@Override
-	public void send(Set<OpenTsdbMetric> metrics) {
-		if (metrics.isEmpty())
-			return;
+    public static class Builder {
 
-		Writer writer = null;
-		try {
-			writer = this.writerFactory.getWriter();
-			write(metrics, writer);
-		} catch (Exception e) {
-			if (logger.isDebugEnabled()) {
-				logger.debug("Error writing codahale metrics", e);
-			} else {
-				logger.warn("Error writing codahale metrics: {}", e.getMessage());
-			}
-		} finally {
-			if (writer != null) {
-				try {
-					writer.close();
-				} catch (IOException e) {
-					logger.error("Error while closing writer:", e);
-				}
-			}
-		}
-	}
+        private WriterFactory writerFactory;
 
-	public void write(Set<OpenTsdbMetric> metrics, Writer writer) throws IOException {
-		for (final OpenTsdbMetric metric : metrics) {
-			writer.write(metric.toTelnetPutString());
-		}
-	}
+        private Builder(WriterFactory writerFactory) {
+            this.writerFactory = writerFactory;
+        }
+
+        public OpenTsdbTelnet create() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    private OpenTsdbTelnet(WriterFactory writerFactory) {
+        this.writerFactory = writerFactory;
+    }
+
+    /**
+     * Send a metric to opentsdb
+     *
+     * @param metric
+     */
+    @Override
+    public void send(OpenTsdbMetric metric) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * send a set of metrics to opentsdb
+     *
+     * @param metrics
+     */
+    @Override
+    public void send(Set<OpenTsdbMetric> metrics) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void write(Set<OpenTsdbMetric> metrics, Writer writer) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -19,7 +19,6 @@ import org.glassfish.jersey.client.filter.EncodingFilter;
 import org.glassfish.jersey.message.GZipEncoder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import jakarta.ws.rs.core.MediaType;
 import java.util.Collections;
 import java.util.HashSet;
@@ -41,8 +40,11 @@ import org.glassfish.jersey.jackson.JacksonFeature;
 public class OpenTsdb {
 
     public static final int DEFAULT_BATCH_SIZE_LIMIT = 0;
+
     public static final int CONN_TIMEOUT_DEFAULT_MS = 5000;
+
     public static final int READ_TIMEOUT_DEFAULT_MS = 5000;
+
     private static final Logger logger = LoggerFactory.getLogger(OpenTsdb.class);
 
     /**
@@ -52,7 +54,7 @@ public class OpenTsdb {
      * @return a {@link Builder}
      */
     public static Builder forService(String baseUrl) {
-        return new Builder(baseUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,17 +64,21 @@ public class OpenTsdb {
      * @return
      */
     public static OpenTsdb create(WebTarget apiResource) {
-        return new OpenTsdb(apiResource);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final WebTarget apiResource;
+
     private int batchSizeLimit = DEFAULT_BATCH_SIZE_LIMIT;
 
     public static class Builder {
 
         private Integer connectionTimeout = CONN_TIMEOUT_DEFAULT_MS;
+
         private Integer readTimeout = READ_TIMEOUT_DEFAULT_MS;
+
         private final String baseUrl;
+
         private boolean gzipEnabled = false;
 
         public Builder(String baseUrl) {
@@ -80,53 +86,46 @@ public class OpenTsdb {
         }
 
         public Builder withConnectTimeout(Integer connectionTimeout) {
-            this.connectionTimeout = connectionTimeout;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withReadTimeout(Integer readTimeout) {
-            this.readTimeout = readTimeout;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder withGzipEnabled(boolean gzipEnabled) {
-            this.gzipEnabled = gzipEnabled;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public OpenTsdb create() {
-            return new OpenTsdb(baseUrl, connectionTimeout, readTimeout, gzipEnabled);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-	/**
-	 * For OpenTsdbTelnet
-	 */
-	protected OpenTsdb() {
-		this.apiResource = null;
-	}
+    /**
+     * For OpenTsdbTelnet
+     */
+    protected OpenTsdb() {
+        this.apiResource = null;
+    }
 
     private OpenTsdb(WebTarget apiResource) {
         this.apiResource = apiResource;
     }
 
     private OpenTsdb(String baseURL, Integer connectionTimeout, Integer readTimeout, boolean gzipEnabled) {
-        ClientBuilder builder = ClientBuilder.newBuilder()
-                                             .register(JacksonFeature.class);
+        ClientBuilder builder = ClientBuilder.newBuilder().register(JacksonFeature.class);
         if (gzipEnabled) {
-            builder = builder.register(GZipEncoder.class)
-                             .register(EncodingFilter.class)
-                             .property(ClientProperties.USE_ENCODING, "gzip");
+            builder = builder.register(GZipEncoder.class).register(EncodingFilter.class).property(ClientProperties.USE_ENCODING, "gzip");
         }
         final Client client = builder.build();
         client.property(ClientProperties.CONNECT_TIMEOUT, connectionTimeout);
         client.property(ClientProperties.READ_TIMEOUT, readTimeout);
-
         this.apiResource = client.target(baseURL);
     }
 
     public void setBatchSizeLimit(int batchSizeLimit) {
-        this.batchSizeLimit = batchSizeLimit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +134,7 @@ public class OpenTsdb {
      * @param metric
      */
     public void send(OpenTsdbMetric metric) {
-        send(Collections.singleton(metric));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,23 +143,7 @@ public class OpenTsdb {
      * @param metrics
      */
     public void send(Set<OpenTsdbMetric> metrics) {
-        // we set the patch size because of existing issue in opentsdb where large batch of metrics failed
-        // see at https://groups.google.com/forum/#!topic/opentsdb/U-0ak_v8qu0
-        // we recommend batch size of 5 - 10 will be safer
-        // alternatively you can enable chunked request
-        if (batchSizeLimit > 0 && metrics.size() > batchSizeLimit) {
-            final Set<OpenTsdbMetric> smallMetrics = new HashSet<OpenTsdbMetric>();
-            for (final OpenTsdbMetric metric : metrics) {
-                smallMetrics.add(metric);
-                if (smallMetrics.size() >= batchSizeLimit) {
-                    sendHelper(smallMetrics);
-                    smallMetrics.clear();
-                }
-            }
-            sendHelper(smallMetrics);
-        } else {
-            sendHelper(metrics);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void sendHelper(Set<OpenTsdbMetric> metrics) {
@@ -179,5 +162,4 @@ public class OpenTsdb {
             }
         }
     }
-
 }
